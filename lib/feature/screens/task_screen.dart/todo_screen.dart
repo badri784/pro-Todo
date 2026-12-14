@@ -19,6 +19,7 @@ class TodoScreen extends StatelessWidget {
         floatingActionButton: Builder(
           builder: (context) {
             return FloatingActionButton(
+              heroTag: 'task_fab',
               backgroundColor: AppColors.primary,
               onPressed: () async {
                 final cubit = context.read<TaskCubit>();
@@ -44,6 +45,7 @@ class TodoScreen extends StatelessWidget {
               }
               return TaskList(
                 tasks: state.taskModelList,
+                
                 onToggle: (taskId) {
                   context.read<TaskCubit>().toggleTask(taskId);
                 },

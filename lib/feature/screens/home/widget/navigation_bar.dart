@@ -62,7 +62,10 @@ class _AppNavigationBarState extends State<AppNavigationBar> {
           ),
         ],
       ),
-      body: pages[_selectedIndex],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: pages,
+      ),
     );
   }
 }

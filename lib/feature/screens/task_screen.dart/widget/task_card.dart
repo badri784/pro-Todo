@@ -7,7 +7,7 @@ import 'package:pro_todo/core/model/task_model.dart';
 import 'package:pro_todo/core/theme/app_colors.dart';
 import 'package:pro_todo/feature/screens/task_screen.dart/widget/task_status_chip.dart';
 
-class TaskCard extends StatelessWidget {
+class TaskCard extends StatefulWidget {
   const TaskCard({
     super.key,
     required this.task,
@@ -19,7 +19,12 @@ class TaskCard extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onDelete;
 
-  bool get _isCompleted => task.isCompleted ?? false;
+  @override
+  State<TaskCard> createState() => _TaskCardState();
+}
+
+class _TaskCardState extends State<TaskCard> {
+  // bool isCompleted = false;
 
   String _timeAgo(DateTime? date) {
     if (date == null) return '';
@@ -44,69 +49,58 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isCompleted = widget.task.isCompleted ?? false;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       decoration: BoxDecoration(
-        color: _isCompleted
-            ? AppColors.secondaryBackground
-            : AppColors.surface,
+        color: isCompleted ? AppColors.secondaryBackground : AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.border.withAlpha(150),
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border.withAlpha(150), width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top row: icon + title + menu
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Completion icon
                 GestureDetector(
-                  onTap: onToggle,
+                  onTap: widget.onToggle,
                   child: Container(
                     width: 26,
                     height: 26,
                     margin: const EdgeInsets.only(top: 2),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: _isCompleted
+                      color: isCompleted
                           ? AppColors.success
                           : Colors.transparent,
                       border: Border.all(
-                        color: _isCompleted
+                        color: isCompleted
                             ? AppColors.success
                             : AppColors.textHint,
                         width: 2,
                       ),
                     ),
-                    child: _isCompleted
-                        ? const Icon(
-                            Icons.check,
-                            size: 16,
-                            color: Colors.white,
-                          )
+                    child: isCompleted
+                        ? const Icon(Icons.check, size: 16, color: Colors.white)
                         : null,
                   ),
                 ),
                 const Gap(12),
-                // Title
                 Expanded(
                   child: Text(
-                    task.taskTitle ?? 'Untitled Task',
+                    widget.task.taskTitle ?? 'Untitled Task',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.nunitoSans(
                       fontSize: 16,
                       fontWeight: FontWeightHelper.semiBold,
-                      color: _isCompleted
+                      color: isCompleted
                           ? AppColors.textHint
                           : AppColors.textPrimary,
-                      decoration: _isCompleted
+                      decoration: isCompleted
                           ? TextDecoration.lineThrough
                           : null,
                     ),
@@ -114,7 +108,7 @@ class TaskCard extends StatelessWidget {
                 ),
                 // Menu
                 GestureDetector(
-                  onTap: () => _showMenu(context),
+                  onTap: () => _showMenu(context, isCompleted),
                   child: const Icon(
                     Icons.more_vert,
                     size: 20,
@@ -124,12 +118,12 @@ class TaskCard extends StatelessWidget {
               ],
             ),
             // Description
-            if (task.taskDiscription != null &&
-                task.taskDiscription!.isNotEmpty) ...[
+            if (widget.task.taskDiscription != null &&
+                widget.task.taskDiscription!.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.only(left: 38, top: 4),
                 child: Text(
-                  task.taskDiscription!,
+                  widget.task.taskDiscription!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.nunitoSans(
@@ -147,35 +141,35 @@ class TaskCard extends StatelessWidget {
               child: Row(
                 children: [
                   // Due date chip
-                  if (task.reminderTime != null)
+                  if (widget.task.reminderTime != null)
                     TaskStatusChip(
-                      label: 'Due: ${_formatDueDate(task.reminderTime!)}',
+                      label:
+                          'Due: ${_formatDueDate(widget.task.reminderTime!)}',
                       icon: Icons.calendar_today_outlined,
-                      backgroundColor:
-                          AppColors.primaryLight.withAlpha(30),
+                      backgroundColor: AppColors.primaryLight.withAlpha(30),
                       iconColor: AppColors.primary,
                       textColor: AppColors.primaryDark,
                     ),
-                  if (task.reminderTime != null &&
-                      (task.hasReminder ?? false))
+                  if (widget.task.reminderTime != null &&
+                      (widget.task.hasReminder ?? false))
                     const Gap(6),
                   // Time chip
-                  if (task.hasReminder ?? false)
+                  if (widget.task.hasReminder ?? false)
                     TaskStatusChip(
-                      label: task.reminderTime != null
-                          ? DateFormat('h:mm a')
-                              .format(task.reminderTime!)
+                      label: widget.task.reminderTime != null
+                          ? DateFormat(
+                              'h:mm a',
+                            ).format(widget.task.reminderTime!)
                           : 'Reminder',
                       icon: Icons.access_time,
-                      backgroundColor:
-                          AppColors.accentLight.withAlpha(120),
+                      backgroundColor: AppColors.accentLight.withAlpha(120),
                       iconColor: AppColors.accent,
                     ),
                   const Spacer(),
                   // Created time
-                  if (task.createdAt != null)
+                  if (widget.task.createdAt != null)
                     Text(
-                      'Created: ${_timeAgo(task.createdAt)}',
+                      'Created: ${_timeAgo(widget.task.createdAt)}',
                       style: GoogleFonts.nunitoSans(
                         fontSize: 11,
                         color: AppColors.textHint,
@@ -190,7 +184,7 @@ class TaskCard extends StatelessWidget {
     );
   }
 
-  void _showMenu(BuildContext context) {
+  void _showMenu(BuildContext context, bool isCompleted) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -203,17 +197,15 @@ class TaskCard extends StatelessWidget {
             children: [
               ListTile(
                 leading: Icon(
-                  _isCompleted
-                      ? Icons.replay
-                      : Icons.check_circle_outline,
+                  isCompleted ? Icons.replay : Icons.check_circle_outline,
                   color: AppColors.primary,
                 ),
                 title: Text(
-                  _isCompleted ? 'Mark as incomplete' : 'Mark as complete',
+                  isCompleted ? 'Mark as incomplete' : 'Mark as complete',
                 ),
                 onTap: () {
                   Navigator.pop(context);
-                  onToggle();
+                  widget.onToggle();
                 },
               ),
               ListTile(
@@ -224,7 +216,7 @@ class TaskCard extends StatelessWidget {
                 title: const Text('Delete task'),
                 onTap: () {
                   Navigator.pop(context);
-                  onDelete();
+                  widget.onDelete();
                 },
               ),
             ],

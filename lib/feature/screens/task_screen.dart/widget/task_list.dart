@@ -22,6 +22,7 @@ class TaskList extends StatelessWidget {
       itemBuilder: (context, index) {
         final task = tasks[index];
         return TaskCard(
+          key: ValueKey(task.taskId),
           task: task,
           onToggle: () => onToggle(task.taskId),
           onDelete: () => onDelete(task.taskId),

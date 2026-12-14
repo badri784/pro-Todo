@@ -6,6 +6,7 @@ import 'package:pro_todo/feature/screens/auth/sign_up_screen/sign_up_screen.dart
 import 'package:pro_todo/feature/screens/auth/splash_screen/splash_screen.dart';
 import 'package:pro_todo/feature/screens/auth/forgot_password_screen/forgot_password_screen.dart';
 import 'package:pro_todo/feature/screens/home/widget/navigation_bar.dart';
+import 'package:pro_todo/feature/screens/profile/profile_screen.dart';
 import 'package:pro_todo/feature/screens/task_screen.dart/add_task_screen/add_task_screen.dart';
 import 'package:pro_todo/feature/screens/task_screen.dart/cubit/task_cubit.dart';
 
@@ -34,6 +35,8 @@ class AppRouter {
             child: const AddTaskScreen(),
           ),
         );
+      case Routes.profileRoute:
+        return MaterialPageRoute(builder: (context) => const ProfileScreen());
       default:
         return MaterialPageRoute(
           builder: (context) =>

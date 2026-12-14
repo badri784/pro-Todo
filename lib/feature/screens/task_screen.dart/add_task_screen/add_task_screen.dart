@@ -16,6 +16,7 @@ class AddTaskScreen extends StatefulWidget {
 class _AddTaskScreenState extends State<AddTaskScreen> {
   DateTime? _selectedDate;
   bool _hasReminder = false;
+  final bool isCompleted = false;
   final _formKey = GlobalKey<FormState>();
   final _taskTitleController = TextEditingController();
   final _taskDescriptionController = TextEditingController();
@@ -70,7 +71,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
         taskTitle: _taskTitleController.text,
         taskDiscription: _taskDescriptionController.text,
         hasReminder: _hasReminder,
-        isCompleted: false,
+        isCompleted: isCompleted,
         createdAt: DateTime.now(),
         reminderTime: _selectedDate,
       ),
@@ -105,29 +106,31 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             );
           }
         },
-        child: AddTaskForm(
-          formKey: _formKey,
-          taskTitleController: _taskTitleController,
-          taskDescriptionController: _taskDescriptionController,
-          selectedDate: _selectedDate,
-          formattedDate: _selectedDate != null
-              ? _formatDate(_selectedDate!)
-              : null,
-          hasReminder: _hasReminder,
-          onPickDate: _pickDate,
-          onClearDate: () => setState(() => _selectedDate = null),
-          onReminderChanged: (val) => setState(() => _hasReminder = val),
-          onPickTime: () {
-           showDialog(
-              context: context,
-              builder: (context) => TimePickerDialog(
-                  initialTime: TimeOfDay.now(),
-                  confirmText: 'Confirmed',
-                  cancelText: 'Now',
-                  initialEntryMode: TimePickerEntryMode.input,
-                ),
-            );
-          },
+        child: SingleChildScrollView(
+          child: AddTaskForm(
+            formKey: _formKey,
+            taskTitleController: _taskTitleController,
+            taskDescriptionController: _taskDescriptionController,
+            selectedDate: _selectedDate,
+            formattedDate: _selectedDate != null
+                ? _formatDate(_selectedDate!)
+                : null,
+            hasReminder: _hasReminder,
+            onPickDate: _pickDate,
+            onClearDate: () => setState(() => _selectedDate = null),
+            onReminderChanged: (val) => setState(() => _hasReminder = val),
+            onPickTime: () {
+             showDialog(
+                context: context,
+                builder: (context) => TimePickerDialog(
+                    initialTime: TimeOfDay.now(),
+                    confirmText: 'Confirmed',
+                    cancelText: 'Now',
+                    initialEntryMode: TimePickerEntryMode.input,
+                  ),
+              );
+            },
+          ),
         ),
       ),
     );

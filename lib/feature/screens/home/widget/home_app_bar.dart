@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pro_todo/core/routing/routes.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
@@ -9,19 +10,12 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: const Text('Hello,'),
       leading: Padding(
         padding: const EdgeInsets.only(left: 8.0, top: 8.0, bottom: 8.0),
-        child: CircleAvatar(
-          radius: 24,
-          child: Image.asset(
-            'assets/image/image.jpeg',
-            fit: BoxFit.cover,
-            errorBuilder:
-                (
-                  BuildContext context,
-                  Object exception,
-                  StackTrace? stackTrace,
-                ) {
-                  return const Icon(Icons.person, size: 48);
-                },
+        child: GestureDetector(
+          onTap: () {
+            Navigator.pushNamed(context, Routes.profileRoute);
+          },
+          child: const CircleAvatar(
+            backgroundImage: AssetImage('assets/image/image.jpeg'),
           ),
         ),
       ),

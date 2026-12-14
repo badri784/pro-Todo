@@ -29,4 +29,24 @@ class TaskModel extends HiveObject {
     this.reminderTime,
     this.isCompleted,
   }) : taskId = taskId ?? const Uuid().v4();
+
+  TaskModel copyWith({
+    String? taskId,
+    String? taskTitle,
+    String? taskDiscription,
+    DateTime? createdAt,
+    bool? hasReminder,
+    DateTime? reminderTime,
+    bool? isCompleted,
+  }) {
+    return TaskModel(
+      taskId: taskId ?? this.taskId,
+      taskTitle: taskTitle ?? this.taskTitle,
+      taskDiscription: taskDiscription ?? this.taskDiscription,
+      createdAt: createdAt ?? this.createdAt,
+      hasReminder: hasReminder ?? this.hasReminder,
+      reminderTime: reminderTime ?? this.reminderTime,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
 }

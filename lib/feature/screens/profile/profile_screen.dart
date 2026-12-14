@@ -36,7 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   User? get _currentUser => FirebaseAuth.instance.currentUser;
 
   // Compute live productivity stats from local Hive boxes
-  int get _completedTasksCount {
+  int get completedTasksCount {
     try {
       if (Hive.isBoxOpen('task')) {
         final box = Hive.box<TaskModel>('task');
@@ -150,7 +150,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // Productivity Statistics Overview
               ProfileStatsCard(
-                completedTasks: _completedTasksCount,
+                completedTasks: completedTasksCount,
                 pendingTasks: _pendingTasksCount,
                 totalNotes: _notesCount,
               ),
